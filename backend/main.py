@@ -32,6 +32,7 @@ def get_session_id(request: Request, response: Response) -> str:
         response.set_cookie(
             "session_id", sid,
             httponly=True, samesite="lax",
+            secure=True,  
             max_age=60 * 60 * 24 * 30,            # 记 30 天
         )
     return sid
@@ -56,7 +57,7 @@ class AnalyzeRequest(BaseModel):
 
 
 @app.get("/api/profile")
-def get_profile():#
+def get_profile():
     return profile
 
 def score_label(score):
