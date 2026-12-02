@@ -23,7 +23,29 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="zh-CN">
+      {/* Google Tag Manager：head 里装容器，body 开头放 noscript 兜底 */}
+      <head>
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-P67CV3NM"
+        ></script>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+            `,
+          }}
+        />
+      </head>
       <body>
+        <noscript
+          dangerouslySetInnerHTML={{
+            __html:
+              '<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P67CV3NM" height="0" width="0" style="display:none;visibility:hidden"></iframe>',
+          }}
+        />
         <div className="app-shell">
           <div className="page-shell">
             <main className="page-content">{children}</main>
